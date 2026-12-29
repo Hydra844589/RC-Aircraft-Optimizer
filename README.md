@@ -1,17 +1,17 @@
 # RC Aircraft Optimizer
 
-Finds the best electric RC airplane for a goal you choose. You set the ranges, and [Optuna](https://optuna.org) searches for the best wing, airfoil, fuselage, payload, battery, motor and prop.
+Finds the best electric RC airplane for a selected parameter. You set the ranges, and [Optuna](https://optuna.org) searches for the best wing, airfoil, fuselage, payload, battery, motor and prop.
 
 It uses the same flight model as RC Aircraft Modeler.
 
-## Quick start
+## Setup
 
 1. Install Python 3.12 or newer.
 2. Download this repository and open a terminal in its folder.
 3. Install the requirements: `python -m pip install -r requirements.txt`
 4. Run it: `python RunOptimizer.py`
 
-It runs as downloaded with made-up fuselages and weights. The example takes about 3 minutes on 2 cores and less with more. For a quick first test, set `trialCount = 100`.
+It runs as downloaded with made up fuselages and weights. The example takes about 3 minutes on 2 cores and less with more. For a quick first test, set `trialCount = 100`.
 
 ## Setting up your own study
 
@@ -26,7 +26,7 @@ It runs as downloaded with made-up fuselages and weights. The example takes abou
 | Fast, with decent endurance | `"topSpeedMph / 60 + enduranceMin / 30"` |
 | Lightest plane that meets the limits | `"-weightLb"` |
 
-When you add two things together, divide each by a good value for it. Otherwise the one with bigger numbers takes over.
+When you add two things together, divide each by a good value for it to normalize it. Otherwise the one with bigger numbers takes over. You can make any combination for any variable.
 
 **2. Set the limits**, such as the highest stall speed you can land at. 0 turns a limit off.
 
@@ -89,13 +89,16 @@ Saved in `results/<studyName>`:
 ## Limits
 
 - The best design is only as good as the model. Compare the top few designs instead of trusting small score differences.
-- Structure is not checked. The weight formula does not add a stronger spar for a longer or thinner wing, so set `wingSpanFt` and `wingAspectRatio` to what you can build.
+- Structure is not checked. The weight formula does not add a stronger spar for a longer or thinner wing.
 - The motor model has not been checked against a thrust stand yet.
 - Tail size comes from the tail volumes you set. Balance and stability are not checked.
-- Settings marked `estimate` have a large effect.
 
 ## Sources
 
 - Aerodynamic and performance methods: Gudmundsson, *General Aviation Aircraft Design*
 - Airfoil data: XFOIL 6.99 by Mark Drela and Harold Youngren (GPL), run as a separate program
 - Prop data and RPM limits: APC Propellers
+- A bunch of others I can't remember
+
+ If you have any questions, comments, or suggestions, feel free to reach out to me at hydra@draconis-systems.com
+ Thanks for stopping by :D
