@@ -1,6 +1,6 @@
 # RC Aircraft Optimizer
 
-Finds the best electric RC airplane for a selected parameter. You set the ranges, and [Optuna](https://optuna.org) searches for the best wing, airfoil, fuselage, payload, battery, motor and prop.
+Finds the best electric RC airplane for a selected parameter. You set the ranges and [Optuna](https://optuna.org) searches for the best wing, airfoil, fuselage, payload, battery, motor and prop.
 
 It uses the same flight model as RC Aircraft Modeler.
 
