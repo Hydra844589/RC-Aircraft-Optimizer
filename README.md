@@ -17,7 +17,7 @@ It runs as downloaded with made up fuselages and weights. The example takes abou
 
 `RunOptimizer.py` is the only script you need to edit.
 
-**1. Choose a goal.** `score` is a formula, and the highest score wins:
+**1. Set a goal.** `score` is a formula, and the highest score wins:
 
 | Goal | `score` |
 |---|---|
@@ -26,7 +26,7 @@ It runs as downloaded with made up fuselages and weights. The example takes abou
 | Fast, with decent endurance | `"topSpeedMph / 60 + enduranceMin / 30"` |
 | Lightest plane that meets the limits | `"-weightLb"` |
 
-When you add two things together, divide each by a good value for it to normalize it. Otherwise the one with bigger numbers takes over. You can make any combination for any variable.
+When you add two things together, divide each by a good value to normalize it, otherwise the bigger number takes over. You can make any combination for any variable that is defined.
 
 **2. Set the limits**, such as the highest stall speed you can land at. 0 turns a limit off.
 
@@ -49,7 +49,7 @@ wingTaper = 0.8 # always 0.8
 
 You can also use `+ - * / **`, `min`, `max`, `abs` and `sqrt`.
 
-### Your own parts
+### Adding parts
 
 | Part | How to add it |
 |---|---|
@@ -68,7 +68,7 @@ Saved in `results/<studyName>`:
 
 | File | Contents |
 |---|---|
-| `topDesigns.csv` | **Start here:** the 20 best designs |
+| `topDesigns.csv` | 20 best designs |
 | `study.png` | How the score changes with each choice |
 | `bestDesign/` | Full performance report for the best design |
 | `bestWeights.csv` | Weight of each part of the best design |
@@ -84,7 +84,7 @@ Saved in `results/<studyName>`:
 
 1. **Match motors and props:** pairs that go over the motor's current or power rating, or APC's RPM limit for the prop, are dropped.
 2. **Search:** five separate Optuna searches share the work, so one bad start cannot spoil the study. Designs that miss a limit steer the search but do not count toward `trialCount`.
-3. **Fine-tune:** the best designs are improved by trying nearby sizes, swapping parts, and changing two things at once, until nothing helps.
+3. **Fine tune:** the best designs are improved by trying nearby sizes, swapping parts, and changing two things at once, until nothing helps.
 
 ## Limits
 
